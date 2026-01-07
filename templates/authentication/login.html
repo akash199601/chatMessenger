@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Company Chat Messenger</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #25d366;
+            --dark-green: #128c7e;
+            --light-green: #dcf8c6;
+            --background-gray: #f0f2f5;
+            --sidebar-gray: #111b21;
+            --text-primary: #111b21;
+            --text-secondary: #667781;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            width: 900px;
+            max-width: 95%;
+            min-height: 600px;
+            display: flex;
+        }
+
+        .login-left {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+        }
+
+        .login-left h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .login-left p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .login-left .features {
+            text-align: left;
+            width: 100%;
+        }
+
+        .login-left .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .login-left .feature i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+
+        .login-right {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .login-form {
+            width: 100%;
+        }
+
+        .login-form h2 {
+            color: var(--text-primary);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            border: 2px solid #e9edef;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 0.2rem rgba(37, 211, 102, 0.25);
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group .form-control {
+            padding-left: 45px;
+        }
+
+        .input-group .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            z-index: 5;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e9edef;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            position: relative;
+        }
+
+        .otp-section {
+            display: none;
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            border: 2px solid #e9edef;
+            border-radius: 8px;
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary-green);
+            outline: none;
+        }
+
+        .alert {
+            border-radius: 8px;
+            border: none;
+            padding: 12px 15px;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid var(--primary-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .company-logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: var(--primary-green);
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                width: 100%;
+                max-width: none;
+                min-height: 100vh;
+            }
+
+            .login-left {
+                padding: 30px 20px;
+            }
+
+            .login-left h1 {
+                font-size: 2rem;
+            }
+
+            .login-right {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-left">
+            <div class="company-logo">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h1>Company Chat</h1>
+            <p>Secure internal communication platform</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-lock"></i>
+                    <span>End-to-end encrypted messages</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-users"></i>
+                    <span>Group conversations</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-file-alt"></i>
+                    <span>File sharing & collaboration</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile & desktop access</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-right">
+            <form class="login-form" id="loginForm">
+                <h2>Welcome Back</h2>
+                
+                <div id="alertContainer"></div>
+                
+                <!-- Login Section -->
+                <div id="loginSection">
+                    <div class="form-group">
+                        <label for="mobileNumber">Mobile Number</label>
+                        <div class="input-group">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" class="form-control" id="mobileNumber" 
+                                   placeholder="Enter your mobile number" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-control" id="password" 
+                                   placeholder="Enter your password">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-login" id="loginBtn">
+                        <span id="loginBtnText">Login with Password</span>
+                        <div class="loading-spinner" id="loginSpinner"></div>
+                    </button>
+                </div>
+                
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+                
+                <!-- OTP Section -->
+                <div id="otpSection">
+                    <div class="form-group">
+                        <label for="otpMobile">Mobile Number</label>
+                        <div class="input-group">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input type="tel" class="form-control" id="otpMobile" 
+                                   placeholder="Enter your mobile number" required>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-outline-primary w-100 mb-3" id="sendOtpBtn">
+                        Send OTP
+                    </button>
+                    
+                    <div class="otp-inputs" id="otpInputs" style="display: none;">
+                        <input type="text" class="otp-input" maxlength="1" data-index="0">
+                        <input type="text" class="otp-input" maxlength="1" data-index="1">
+                        <input type="text" class="otp-input" maxlength="1" data-index="2">
+                        <input type="text" class="otp-input" maxlength="1" data-index="3">
+                        <input type="text" class="otp-input" maxlength="1" data-index="4">
+                        <input type="text" class="otp-input" maxlength="1" data-index="5">
+                    </div>
+                    
+                    <button type="button" class="btn btn-login w-100" id="verifyOtpBtn" style="display: none;">
+                        Verify OTP
+                    </button>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <small class="text-muted">
+                        Contact IT support if you're having trouble logging in
+                    </small>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        class LoginApp {
+            constructor() {
+                this.setupEventListeners();
+            }
+
+            setupEventListeners() {
+                // Login form
+                document.getElementById('loginForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.loginWithPassword();
+                });
+
+                // Send OTP
+                document.getElementById('sendOtpBtn').addEventListener('click', () => {
+                    this.sendOTP();
+                });
+
+                // Verify OTP
+                document.getElementById('verifyOtpBtn').addEventListener('click', () => {
+                    this.verifyOTP();
+                });
+
+                // OTP inputs
+                document.querySelectorAll('.otp-input').forEach((input, index) => {
+                    input.addEventListener('input', (e) => {
+                        if (e.target.value.length === 1) {
+                            if (index < 5) {
+                                document.querySelectorAll('.otp-input')[index + 1].focus();
+                            }
+                        }
+                    });
+
+                    input.addEventListener('keydown', (e) => {
+                        if (e.key === 'Backspace' && e.target.value === '' && index > 0) {
+                            document.querySelectorAll('.otp-input')[index - 1].focus();
+                        }
+                    });
+                });
+
+                // Copy mobile number from login to OTP
+                document.getElementById('mobileNumber').addEventListener('input', (e) => {
+                    document.getElementById('otpMobile').value = e.target.value;
+                });
+            }
+
+            async loginWithPassword() {
+                const mobileNumber = document.getElementById('mobileNumber').value;
+                const password = document.getElementById('password').value;
+
+                if (!mobileNumber || !password) {
+                    this.showAlert('Please enter mobile number and password', 'danger');
+                    return;
+                }
+
+                this.setLoading(true, 'loginBtn');
+
+                try {
+                    const response = await fetch('/auth/api/login/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            mobile_number: mobileNumber,
+                            password: password
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        localStorage.setItem('authToken', data.token);
+                        localStorage.setItem('currentUser', JSON.stringify(data.user));
+                        window.location.href = '/chat/';
+                    } else {
+                        this.showAlert(data.error || 'Login failed', 'danger');
+                    }
+                } catch (error) {
+                    this.showAlert('Network error. Please try again.', 'danger');
+                } finally {
+                    this.setLoading(false, 'loginBtn');
+                }
+            }
+
+            async sendOTP() {
+                const mobileNumber = document.getElementById('otpMobile').value;
+
+                if (!mobileNumber) {
+                    this.showAlert('Please enter mobile number', 'danger');
+                    return;
+                }
+
+                this.setLoading(true, 'sendOtpBtn');
+
+                try {
+                    const response = await fetch('/auth/api/send-otp/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            mobile_number: mobileNumber
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        this.showAlert(`OTP sent successfully!${data.otp ? ` OTP: ${data.otp}` : ''}`, 'success');
+                        document.getElementById('otpInputs').style.display = 'flex';
+                        document.getElementById('verifyOtpBtn').style.display = 'block';
+                        document.querySelectorAll('.otp-input')[0].focus();
+                    } else {
+                        this.showAlert(data.error || 'Failed to send OTP', 'danger');
+                    }
+                } catch (error) {
+                    this.showAlert('Network error. Please try again.', 'danger');
+                } finally {
+                    this.setLoading(false, 'sendOtpBtn');
+                }
+            }
+
+            async verifyOTP() {
+                const mobileNumber = document.getElementById('otpMobile').value;
+                const otpInputs = document.querySelectorAll('.otp-input');
+                const otp = Array.from(otpInputs).map(input => input.value).join('');
+
+                if (otp.length !== 6) {
+                    this.showAlert('Please enter complete OTP', 'danger');
+                    return;
+                }
+
+                this.setLoading(true, 'verifyOtpBtn');
+
+                try {
+                    const response = await fetch('/auth/api/verify-otp/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            mobile_number: mobileNumber,
+                            otp: otp
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        localStorage.setItem('authToken', data.token);
+                        localStorage.setItem('currentUser', JSON.stringify(data.user));
+                        window.location.href = '/chat/';
+                    } else {
+                        this.showAlert(data.error || 'Invalid OTP', 'danger');
+                        this.clearOTPInputs();
+                    }
+                } catch (error) {
+                    this.showAlert('Network error. Please try again.', 'danger');
+                } finally {
+                    this.setLoading(false, 'verifyOtpBtn');
+                }
+            }
+
+            setLoading(loading, buttonId) {
+                const button = document.getElementById(buttonId);
+                const spinner = button.querySelector('.loading-spinner') || 
+                               button.parentElement.querySelector('.loading-spinner');
+                
+                if (loading) {
+                    button.disabled = true;
+                    if (spinner) spinner.style.display = 'block';
+                } else {
+                    button.disabled = false;
+                    if (spinner) spinner.style.display = 'none';
+                }
+            }
+
+            showAlert(message, type) {
+                const alertContainer = document.getElementById('alertContainer');
+                const alert = document.createElement('div');
+                alert.className = `alert alert-${type} alert-dismissible fade show`;
+                alert.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                alertContainer.innerHTML = '';
+                alertContainer.appendChild(alert);
+                
+                setTimeout(() => {
+                    alert.remove();
+                }, 5000);
+            }
+
+            clearOTPInputs() {
+                document.querySelectorAll('.otp-input').forEach(input => {
+                    input.value = '';
+                });
+                document.querySelectorAll('.otp-input')[0].focus();
+            }
+        }
+
+        // Initialize login app
+        document.addEventListener('DOMContentLoaded', () => {
+            new LoginApp();
+        });
+    </script>
+</body>
+</html>
